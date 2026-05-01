@@ -1,45 +1,43 @@
-# alsdocs
+# AL-S Docs
 
-This is a Next.js application generated with
-[Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+Личная страница и документация услуг AL-S: сайты, боты, приложения, серверы,
+вики, Docker-сервисы и IT-инфраструктура для проектов.
 
-Run development server:
+## Локальный запуск
 
 ```bash
+npm install
 npm run dev
-# or
-pnpm dev
-# or
-yarn dev
 ```
 
-Open http://localhost:3000 with your browser to see the result.
+Сайт откроется на `http://localhost:3000`.
 
-## Explore
+## Проверки
 
-In the project, you can see:
+```bash
+npm run lint
+npm run types:check
+npm run build
+```
 
-- `lib/source.ts`: Code for content source adapter, [`loader()`](https://fumadocs.dev/docs/headless/source-api) provides the interface to access your content.
-- `lib/layout.shared.tsx`: Shared options for layouts, optional but preferred to keep.
+## Публикация на Vercel
 
-| Route                     | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| `app/(home)`              | The route group for your landing page and other pages. |
-| `app/docs`                | The documentation layout and pages.                    |
-| `app/api/search/route.ts` | The Route Handler for search.                          |
+1. Импортировать репозиторий в Vercel.
+2. Framework Preset: `Next.js`.
+3. Install Command: `npm install`.
+4. Build Command: `npm run build`.
+5. Output Directory оставить пустым.
+6. После привязки домена добавить переменную окружения:
 
-### Fumadocs MDX
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.example
+```
 
-A `source.config.ts` config file has been included, you can customise different options like frontmatter schema.
+Без этой переменной Vercel будет использовать свой `VERCEL_URL`.
 
-Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
+## Структура
 
-## Learn More
-
-To learn more about Next.js and Fumadocs, take a look at the following
-resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-  features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Fumadocs](https://fumadocs.dev) - learn about Fumadocs
+- `src/app/(home)/page.tsx` — главная страница.
+- `content/docs/index.mdx` — текстовая версия страницы в документации.
+- `src/lib/shared.ts` — общее название сайта и пути.
+- `source.config.ts` — настройка Fumadocs MDX.
